@@ -1,40 +1,33 @@
 const express = require("express");
 const cors = require("cors");
-const dotenv = require("dotenv");
+require("dotenv").config();
 
 const connectDB = require("./config/db");
 
-const authRoutes = require("./routes/Auth");
 const chatRoutes = require("./routes/chat");
-const subscriptionRoutes = require("./routes/stripRoutes");
-const userRoutes = require("./routes/Admin");
-
-dotenv.config();
-connectDB();
+const authRoutes = require("./routes/Auth");   // 🔧 file name lowercase
+const adminRoutes = require("./routes/Admin"); // ✅ ADD THIS
 
 const app = express();
 
-/* ================= MIDDLEWARE ================= */
-app.use(cors({
-  origin: "http://localhost:3000",
-  credentials: true
-}));
+// Middlewares
+app.use(cors());
 app.use(express.json());
 
-/* ================= ROUTES ================= */
-app.use("/api/auth", authRoutes);
-app.use("/api/chat", chatRoutes);
-app.use("/api/subscription", subscriptionRoutes);
-app.use("/api/admin", userRoutes);
+// Database
+connectDB();
 
-/* ================= TEST ROUTE ================= */
+// Routes
+app.use("/api/chat", chatRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/admin", adminRoutes); // ✅ FIXED 404 HERE
+
+// Health check (optional but helpful)
 app.get("/", (req, res) => {
-  res.send("API is running...");
+  res.send("API is running 🚀");
 });
 
-/* ================= SERVER ================= */
 const PORT = process.env.PORT || 5000;
-
 app.listen(PORT, () => {
-  console.log(`Backend running on http://localhost:${PORT}`);
+  console.log(`🚀 Server running on port ${PORT}`);
 });

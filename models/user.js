@@ -1,11 +1,11 @@
-const mongoose = require("mongoose");
+const mongoose = require("mongoose"); // 🔹 ADD THIS
 
 const userSchema = new mongoose.Schema(
   {
-    name: String,
-    email: { type: String, unique: true },
-    password: String,
-    isAdmin: { type: Boolean, default: false },
+    name: { type: String, required: true },
+    email: { type: String, required: true, unique: true },
+    password: { type: String, required: true },
+    role: { type: String, default: "user" }, // optional role
   },
   { timestamps: true }
 );
